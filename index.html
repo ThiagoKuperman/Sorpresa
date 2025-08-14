@@ -1,0 +1,287 @@
+from IPython.display import HTML
+
+html_content = """
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Una Sorpresa para Katri</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Deep Navy Blue, Warm Gold, Off-White/Cream -->
+    <!-- Application Structure Plan: The SPA is designed as a narrative "digital unboxing" experience to maximize the emotional impact of the surprise. The structure is linear and sequential. 1. A mysterious "Invitation" screen to create intrigue. 2. Clicking reveals the "Welcome Letter" content, setting a personal tone. 3. The next section unveils the "Boarding Passes," confirming the trip. 4. An "Interactive Itinerary" section allows exploration of the destinations. 5. The "Onboard Experiences" section showcases the special gift vouchers. 6. A final "Personal Message & Playlist" section concludes the reveal. This step-by-step flow is chosen over a dashboard to build excitement and tell the story of the gift in a guided, celebratory manner. -->
+    <!-- Visualization & Content Choices:
+        - Welcome Letter: Goal: Inform/Set Tone -> Presentation: Styled HTML text block -> Interaction: Revealed on first click -> Justification: A personal and elegant start.
+        - Boarding Passes: Goal: Reveal Core Gift -> Presentation: Recreated with HTML/CSS for integration -> Interaction: Animate into view -> Justification: High-impact reveal of the main gift.
+        - Itinerary: Goal: Explore/Engage -> Presentation: Interactive vertical timeline with HTML/CSS -> Interaction: Hover effects on destinations -> Justification: More engaging than a static list, encourages discovery.
+        - Vouchers: Goal: Delight/Show Detail -> Presentation: Recreated with HTML/CSS in Art Deco style -> Interaction: Hover effects on cards -> Justification: Reinforces the luxury and thoughtfulness of the gift.
+        - Playlist: Goal: Personalize/Extend Experience -> Presentation: Styled link/button -> Interaction: Opens link in new tab -> Justification: Adds a multi-sensory, lasting element to the digital gift.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #fdfbf5;
+            color: #333;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        .bg-navy { background-color: #001f3f; }
+        .text-navy { color: #001f3f; }
+        .text-gold { color: #d4af37; }
+        .border-gold { border-color: #d4af37; }
+        .bg-cream { background-color: #fdfbf5; }
+
+        .section-hidden {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+            display: none;
+        }
+        .section-visible {
+            opacity: 1;
+            transform: translateY(0);
+            display: block;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: #fdfbf5;
+            border: 4px solid #d4af37;
+            z-index: 10;
+        }
+        .timeline-line {
+            position: absolute;
+            left: -21px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #d4af37;
+            opacity: 0.5;
+        }
+        .voucher-card {
+            background-color: #fdfbf5;
+            border: 2px solid #d4af37;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .voucher-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Initial Invitation Screen -->
+    <section id="invitation" class="min-h-screen flex flex-col items-center justify-center text-center p-8 bg-navy transition-opacity duration-1000">
+        <h3 class="text-2xl text-gray-300 animate-pulse">Un regalo muy especial te está esperando...</h3>
+        <div id="envelope" class="mt-8 cursor-pointer group">
+            <div class="relative bg-cream p-10 md:p-12 rounded-lg shadow-2xl border-2 border-gold transition-all duration-300 transform group-hover:scale-105">
+                <h1 class="text-5xl md:text-6xl text-navy">Para: Katri</h1>
+                <p class="mt-4 text-xl text-gold">Haz clic para abrir</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Welcome Letter Section -->
+    <section id="welcome" class="section-hidden container mx-auto max-w-4xl py-20 md:py-28 px-6">
+        <div class="text-center mb-12">
+            <span class="text-6xl text-gold">⚓</span>
+            <h1 class="text-5xl md:text-6xl text-navy mt-2">COSTA FAVOLOSA</h1>
+            <p class="text-xl text-gray-500"><em>Flota de Costa Cruceros</em></p>
+        </div>
+        <div class="bg-white p-8 md:p-12 rounded-lg shadow-2xl border-2 border-gold">
+            <h2 class="text-3xl md:text-4xl text-navy mb-6">Una bienvenida a bordo y una celebración muy especial</h2>
+            <p class="text-lg leading-relaxed mb-4"><strong>Estimados Thiago y Katri,</strong></p>
+            <p class="text-lg leading-relaxed mb-4">En nombre de toda la tripulación del Costa Favolosa, es un inmenso placer y un honor darles la más cálida bienvenida a bordo para su próxima travesía, que zarpará el 19 de diciembre desde el vibrante puerto de Buenos Aires.</p>
+            <p class="text-lg leading-relaxed mb-4">Hemos sido informados de que este viaje no es uno más, sino el marco de una ocasión verdaderamente especial: la celebración del cumpleaños de Katri, en plena temporada navideña. Queremos extenderle nuestras más sinceras felicitaciones y asegurarles que haremos todo lo que esté a nuestro alcance para que esta celebración en alta mar sea tan mágica y espectacular como los destinos que están a punto de descubrir.</p>
+            <p class="text-lg leading-relaxed">Preparen sus sentidos para una aventura inolvidable. Estamos ansiosos por recibirlos y ser cómplices de su alegría.</p>
+        </div>
+    </section>
+
+    <!-- Boarding Passes Section -->
+    <section id="boarding" class="section-hidden bg-navy py-20 md:py-28">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-5xl md:text-6xl text-gold mb-12">¡Nos vamos de crucero!</h2>
+            <div class="flex flex-wrap justify-center items-stretch gap-8 md:gap-12">
+                <!-- Boarding Pass - Thiago -->
+                <div class="bg-cream rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden border-2 border-gold flex flex-col">
+                    <div class="bg-navy p-6">
+                        <h3 class="text-3xl text-white tracking-widest">COSTA FAVOLOSA</h3>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col justify-between">
+                        <div>
+                            <p class="text-xl text-gray-500 tracking-wider">BOARDING PASS</p>
+                            <h4 class="text-6xl text-navy my-4">Thiago</h4>
+                            <p class="text-6xl text-navy">🚢</p>
+                        </div>
+                        <div class="text-left mt-8 border-t-2 border-gold pt-6">
+                            <p class="text-lg"><strong class="text-gray-600">Cabina:</strong> con balcón</p>
+                            <p class="text-lg"><strong class="text-gray-600">Salida:</strong> 19-DIC 19:00hs</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Boarding Pass - Katri -->
+                <div class="bg-cream rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden border-2 border-gold flex flex-col">
+                    <div class="bg-navy p-6">
+                        <h3 class="text-3xl text-white tracking-widest">COSTA FAVOLOSA</h3>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col justify-between">
+                        <div>
+                            <p class="text-xl text-gray-500 tracking-wider">BOARDING PASS</p>
+                            <h4 class="text-6xl text-navy my-4">Katri</h4>
+                            <p class="text-6xl text-navy">🚢</p>
+                        </div>
+                        <div class="text-left mt-8 border-t-2 border-gold pt-6">
+                            <p class="text-lg"><strong class="text-gray-600">Cabina:</strong> con balcón</p>
+                            <p class="text-lg"><strong class="text-gray-600">Salida:</strong> 19-DIC 19:00hs</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Itinerary Section -->
+    <section id="itinerary" class="section-hidden container mx-auto max-w-4xl py-20 md:py-28 px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-5xl md:text-6xl text-navy">Nuestra Aventura Navideña</h2>
+            <p class="text-xl text-gray-600 mt-4">Un recorrido por lugares increíbles.</p>
+        </div>
+        <div class="relative pl-12">
+            <div class="timeline-line"></div>
+            <div class="space-y-16">
+                <!-- Itinerary Items -->
+                <div class="timeline-item relative">
+                    <h3 class="text-4xl text-navy">19-DIC/25 - Buenos Aires</h3>
+                    <p class="text-xl text-gray-700 mt-1">¡Comienza la aventura!</p>
+                </div>
+                <div class="timeline-item relative">
+                    <h3 class="text-4xl text-navy">20-DIC/25 - Montevideo</h3>
+                    <p class="text-xl text-gray-700 mt-1">Descubre el encanto uruguayo.</p>
+                </div>
+                <div class="timeline-item relative">
+                    <h3 class="text-4xl text-navy">22-DIC/25 - Camboriu</h3>
+                    <p class="text-xl text-gray-700 mt-1">Relájate en las playas doradas.</p>
+                </div>
+                <div class="timeline-item relative">
+                    <h3 class="text-4xl text-navy">23-DIC/25 - Ilhabela</h3>
+                    <p class="text-xl text-gray-700 mt-1">Explora la isla mágica.</p>
+                </div>
+                <div class="timeline-item relative">
+                    <h3 class="text-4xl text-navy">24-DIC/25 - Rio de Janeiro</h3>
+                    <p class="text-xl text-gray-700 mt-1">Vive la magia de la 'Cidade Maravilhosa' en Nochebuena.</p>
+                </div>
+                <div class="timeline-item relative">
+                    <h3 class="text-4xl text-navy">27-DIC/25 - Buenos Aires</h3>
+                    <p class="text-xl text-gray-700 mt-1">Recuerdos de un viaje inolvidable.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vouchers Section -->
+    <section id="vouchers" class="section-hidden bg-navy py-20 md:py-28">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-5xl md:text-6xl text-gold mb-4">Y algunas sorpresas más...</h2>
+            <p class="text-xl text-gray-300 mb-16">Para que tu cumpleaños sea aún más especial.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Voucher 1 -->
+                <div class="voucher-card rounded-lg p-8 text-navy flex flex-col items-center justify-center h-72">
+                    <h3 class="text-3xl text-navy text-center">Vale por un Trago al Atardecer</h3>
+                    <p class="text-6xl my-4 text-gold">🍹</p>
+                    <p class="text-gray-600 text-center">Para ser canjeado en cualquier cubierta del Costa Favolosa.</p>
+                </div>
+                <!-- Voucher 2 -->
+                <div class="voucher-card rounded-lg p-8 text-navy flex flex-col items-center justify-center h-72">
+                    <h3 class="text-3xl text-navy text-center">Vale por una Cena Romántica</h3>
+                    <p class="text-6xl my-4 text-gold">🍽️</p>
+                    <p class="text-gray-600 text-center">Una noche especial para dos en el restaurante.</p>
+                </div>
+                <!-- Voucher 3 -->
+                <div class="voucher-card rounded-lg p-8 text-navy flex flex-col items-center justify-center h-72">
+                    <h3 class="text-3xl text-navy text-center">Vale por un Baile Bajo las Estrellas</h3>
+                    <p class="text-6xl my-4 text-gold">🎶✨</p>
+                    <p class="text-gray-600 text-center">Un momento mágico en alta mar, cortesía de Thiago.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Message Section -->
+    <section id="final" class="section-hidden container mx-auto max-w-4xl py-20 md:py-28 px-6 text-center">
+        <h2 class="text-5xl md:text-6xl text-navy">¡Feliz Cumpleaños, mi amor!</h2>
+        <p class="text-3xl text-gray-600 mt-6">Espero que este sea el comienzo de la mejor de las aventuras. Te amo.</p>
+        <div class="mt-16">
+            <a href="#" id="playlist-link" class="bg-navy text-white text-xl font-bold py-4 px-10 rounded-lg hover:bg-gold hover:text-navy transition-all duration-300 shadow-lg transform hover:scale-105">
+                La Banda Sonora de Nuestra Aventura 🎵
+            </a>
+        </div>
+    </section>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const envelope = document.getElementById('envelope');
+            const invitationSection = document.getElementById('invitation');
+
+            const sections = [
+                document.getElementById('welcome'),
+                document.getElementById('boarding'),
+                document.getElementById('itinerary'),
+                document.getElementById('vouchers'),
+                document.getElementById('final')
+            ];
+
+            let timeouts = [];
+
+            const showNextSection = (index) => {
+                if (index < sections.length) {
+                    sections[index].classList.remove('section-hidden');
+                    sections[index].classList.add('section-visible');
+                    sections[index].scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            };
+
+            envelope.addEventListener('click', () => {
+                invitationSection.style.opacity = '0';
+
+                timeouts.forEach(clearTimeout);
+
+                setTimeout(() => {
+                    invitationSection.style.display = 'none';
+
+                    sections.forEach((section, index) => {
+                       let delay = (index * 2000) + 500; // 0.5s, 2.5s, 4.5s...
+                       timeouts.push(setTimeout(() => showNextSection(index), delay));
+                    });
+
+                }, 800);
+            });
+
+            const playlistLink = document.getElementById('playlist-link');
+            playlistLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                const url = prompt("Por favor, pega aquí el enlace a la playlist de Spotify o YouTube que creaste:", "https://open.spotify.com/");
+                if (url) {
+                    window.open(url, '_blank');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
+"""
+
+display(HTML(html_content))
